@@ -1,0 +1,205 @@
+/* CHRONOS data. a = years before 2000 CE; y = calendar year (negative = BCE), with optional m (1-12) and d.
+   after = years after the panel's start. All dates are approximate scientific or historical estimates. */
+window.CHRONOS_DATA = (function () {
+  var S = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+  var icons = {
+    atom: '<g ' + S + '><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g>',
+    hydrogen: '<g ' + S + '><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/><circle cx="21" cy="12" r="1.6" fill="currentColor"/></g>',
+    star: '<g ' + S + '><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></g>',
+    galaxy: '<g ' + S + '><path d="M12 12c0-3 4-4 6-2s1 8-5 8-9-5-7-10 9-6 12-3"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></g>',
+    sun: '<g ' + S + '><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g>',
+    earth: '<g ' + S + '><circle cx="12" cy="12" r="9.5"/><path d="M5 7c3 1 3 4 6 4s2 4 0 6M14 3c0 3 3 3 5 5M15 15c2 0 3 1 4 3"/></g>',
+    cell: '<g ' + S + '><path d="M4 12c0-5 4-8 8-8s8 3 8 8-4 8-8 8-8-3-8-8z"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="9" r=".8" fill="currentColor"/></g>',
+    euk: '<g ' + S + '><ellipse cx="12" cy="12" rx="10" ry="8"/><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M5 9c1 1 2 1 3 0M16 16c1 1 2 1 3 0"/></g>',
+    multi: '<g ' + S + '><circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="8" cy="16" r="4"/><circle cx="16" cy="16" r="4"/></g>',
+    leaf: '<g ' + S + '><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19L14 10"/></g>',
+    o2: '<g ' + S + '><circle cx="8" cy="15" r="4.5"/><circle cx="16" cy="8" r="3.5"/><circle cx="18" cy="17" r="2"/></g>',
+    trilobite: '<g ' + S + '><path d="M12 3c4 0 6 2 6 5v6c0 4-3 7-6 7s-6-3-6-7V8c0-3 2-5 6-5z"/><path d="M10 6v13M14 6v13M6 10h4M14 10h4M6 14h4M14 14h4"/></g>',
+    shell: '<g ' + S + '><path d="M12 12a2 2 0 1 1 2 2 4 4 0 1 1-4-4 6 6 0 1 1-6 6 8.5 8.5 0 0 1 8.5-8.5"/></g>',
+    dino: '<g ' + S + '><path d="M3 18c2 0 3-2 4-4s3-3 6-3h3l1-4h3l1 2-2 1-1 4c0 3-2 5-5 5"/><path d="M9 14v5M14 15v4M3 18h3"/></g>',
+    homo: '<g ' + S + '><circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M8 22l4-8 4 8M7 11l5-2 5 2"/></g>',
+    sapiens: '<g ' + S + '><path d="M15 21v-3h2a2 2 0 0 0 2-2v-2l1.5-1-1.5-2c0-5-3-8-8-8S4 6 4 10c0 3 2 5 3 6v5"/><path d="M10 9c1-1 3-1 4 0"/></g>',
+    speech: '<g ' + S + '><path d="M4 5h16v10H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></g>',
+    hand: '<g ' + S + '><path d="M8 21v-6l-3-4c-1-1 0-3 2-2l1 1V5a1.4 1.4 0 0 1 3 0v4-6a1.4 1.4 0 0 1 3 0v6-4a1.4 1.4 0 0 1 3 0v5-2a1.4 1.4 0 0 1 3 0v6c0 4-2 7-5 7z"/></g>',
+    wheat: '<g ' + S + '><path d="M12 22V6"/><path d="M12 10c-3 0-4-2-4-4 3 0 4 2 4 4zM12 10c3 0 4-2 4-4-3 0-4 2-4 4zM12 15c-3 0-4-2-4-4 3 0 4 2 4 4zM12 15c3 0 4-2 4-4-3 0-4 2-4 4zM12 6c0-2 0-3 0-4"/></g>',
+    city: '<g ' + S + '><path d="M3 21h18M5 21V10l4-3v14M9 21V4h6v17M15 21v-9h4v9"/><path d="M11 7h2M11 10h2M11 13h2"/></g>',
+    writing: '<g ' + S + '><path d="M6 3h12v18H6z"/><path d="M9 7l1.5 1.5M12 7l1.5 1.5M9 11l1.5 1.5M13 11h3M9 15h3M14 15l1.5 1.5"/></g>',
+    science: '<g ' + S + '><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></g>',
+    gear: '<g ' + S + '><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="6.5"/></g>',
+    bolt: '<g ' + S + '><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></g>',
+    chip: '<g ' + S + '><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></g>',
+    web: '<g ' + S + '><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/></g>',
+    neural: '<g ' + S + '><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3.5M7 17l3-3.5M14 10.5L17 7M14 13.5l3 3.5M5 8v8M19 8v8"/></g>'
+  };
+
+  var panels = [
+    { id: 'universe', name: 'Universe', cls: 'universe', color: '#f5a623', startA: 13.8e9, span: 'SPAN = 13.80 BYR', of: 'of existence',
+      origin: 'the Big Bang', milestones: [
+      { name: 'Matter', after: 3.17e-8, label: '13.8 BYR AGO', icon: 'atom', wiki: 'Baryogenesis', date: '~1 second after the Big Bang, ~13.8 billion years ago',
+        desc: 'Within the first second the universe cooled enough for quarks to bind into protons and neutrons — the stuff every later thing is made of. Light nuclei followed within ~3 minutes.' },
+      { name: 'Hydrogen & helium atoms', after: 380000, label: '13.8 BYR AGO', icon: 'hydrogen', wiki: 'Recombination_(cosmology)', date: '~380,000 years after the Big Bang',
+        desc: 'Electrons joined nuclei to form neutral atoms. The universe turned transparent and released the light we still see as the cosmic microwave background.' },
+      { name: 'First stars', a: 13.6e9, label: '~13.6 BYR AGO', icon: 'star', wiki: 'Stellar_population', date: '~13.6 billion years ago (~200 million years after the Big Bang)',
+        desc: 'Huge, short-lived stars of pure hydrogen and helium lit up the dark ages and forged the first heavy elements.' },
+      { name: 'Galaxies', a: 13.4e9, label: '~13.4 BYR AGO', icon: 'galaxy', wiki: 'Galaxy_formation_and_evolution', date: '~13.4 billion years ago',
+        desc: 'Gravity gathered stars and gas into the first galaxies; telescopes like JWST now see some within a few hundred million years of the Big Bang.' },
+      { name: 'Sun', a: 4.6e9, label: '~4.6 BYR AGO', icon: 'sun', wiki: 'Sun', date: '~4.6 billion years ago',
+        desc: 'A collapsing cloud of gas, enriched by earlier generations of stars, ignited as our Sun.' },
+      { name: 'Earth', a: 4.54e9, label: '~4.54 BYR AGO', icon: 'earth', wiki: 'Earth', date: '~4.54 billion years ago',
+        desc: 'Dust and rock in the young solar disk accreted into a molten planet, third from the Sun.' },
+      { name: 'Life', a: 3.8e9, label: '~3.8 BYR AGO', icon: 'cell', wiki: 'Abiogenesis', date: '~3.8 billion years ago (evidence ranges 3.5–4.1 Byr)',
+        desc: 'Self-copying chemistry crossed into biology. Isotope traces and fossil microbial mats point to life very early in Earth\'s history.' },
+      { name: 'Multicellular life', a: 1.6e9, label: '~1.6 BYR AGO', icon: 'multi', wiki: 'Multicellular_organism', date: '~1.6 billion years ago',
+        desc: 'Cells began living together as single organisms, dividing the work of survival — the first red algae appear around this time.' },
+      { name: 'Complex animals', a: 5.4e8, label: '~540 MYR AGO', icon: 'trilobite', wiki: 'Cambrian_explosion', date: '~540 million years ago',
+        desc: 'Animals with eyes, shells, legs and guts appear in a geological instant — the ancestors of nearly every animal group alive today.' }
+    ] },
+    { id: 'earth', name: 'Earth', cls: 'earth', color: '#2fd3a1', startA: 4.54e9, span: 'SPAN = 4.54 BYR', of: 'of Earth',
+      origin: 'Earth\'s formation', milestones: [
+      { name: 'Simple cells', a: 3.8e9, label: '~3.8 BYR AGO', icon: 'cell', wiki: 'Prokaryote', date: '~3.8 billion years ago',
+        desc: 'Prokaryotes — cells without a nucleus — become Earth\'s first and longest-reigning inhabitants.' },
+      { name: 'Photosynthesis', a: 3.4e9, label: '~3.4 BYR AGO', icon: 'leaf', wiki: 'Photosynthesis', date: '~3.4 billion years ago',
+        desc: 'Microbes learned to run on sunlight. Oxygen-producing cyanobacteria would eventually remake the atmosphere.' },
+      { name: 'Great Oxidation', a: 2.4e9, label: '~2.4 BYR AGO', icon: 'o2', wiki: 'Great_Oxidation_Event', date: '~2.4 billion years ago',
+        desc: 'Free oxygen accumulated in the air for the first time, poisoning many microbes and setting the stage for energy-hungry life.' },
+      { name: 'Complex cells', a: 1.8e9, label: '~1.8 BYR AGO', icon: 'euk', wiki: 'Eukaryote', date: '~1.8 billion years ago',
+        desc: 'Eukaryotes — cells with a nucleus and mitochondria, born of one cell engulfing another — appear.' },
+      { name: 'Multicellular life', a: 1.6e9, label: '~1.6 BYR AGO', icon: 'multi', wiki: 'Multicellular_organism', date: '~1.6 billion years ago',
+        desc: 'Cells cooperating as one organism; the earliest likely examples are red algae.' },
+      { name: 'Cambrian explosion', a: 5.38e8, label: '~538 MYR AGO', icon: 'shell', wiki: 'Cambrian_explosion', date: '~538.8 million years ago',
+        desc: 'Over ~20 million years most major animal body plans appear in the fossil record.' },
+      { name: 'Dinosaurs', a: 2.3e8, label: '~230 MYR AGO', icon: 'dino', wiki: 'Dinosaur', date: '~230 million years ago',
+        desc: 'Dinosaurs arise in the Triassic and dominate land for ~165 million years; birds are their surviving descendants.' },
+      { name: 'Homo genus', a: 2.8e6, label: '~2.8 MYR AGO', icon: 'homo', wiki: 'Homo', date: '~2.8 million years ago',
+        desc: 'The earliest known member of our genus, from Ledi-Geraru, Ethiopia. Stone tools and bigger brains follow.' },
+      { name: 'Modern humans', a: 3e5, label: '~300,000 YRS AGO', icon: 'sapiens', wiki: 'Human', date: '~300,000 years ago',
+        desc: 'Homo sapiens appears in Africa; the oldest fossils come from Jebel Irhoud, Morocco.' }
+    ] },
+    { id: 'humanity', name: 'Humanity', cls: 'human', color: '#ff4f9a', startA: 3e5, span: 'SPAN = ~300,000 YRS', of: 'of humanity',
+      origin: 'the first Homo sapiens', milestones: [
+      { name: 'Language', a: 1e5, label: '~100,000 YRS AGO (EST.)', icon: 'speech', wiki: 'Origin_of_language', date: 'est. ~100,000 years ago (estimates range 50,000–200,000+)',
+        desc: 'Fully modern language leaves no fossils; its date is inferred from anatomy, genetics and symbolic artefacts.' },
+      { name: 'Art & symbols', a: 7e4, label: '~70,000 YRS AGO', icon: 'hand', wiki: 'Blombos_Cave', date: '~70,000 years ago',
+        desc: 'Engraved ochre at Blombos Cave, South Africa, is among the earliest known deliberate abstract designs.' },
+      { name: 'Agriculture', a: 1.2e4, label: '~12,000 YRS AGO', icon: 'wheat', wiki: 'Neolithic_Revolution', date: '~10,000 BCE',
+        desc: 'In the Fertile Crescent and soon elsewhere, people began farming and herding — the Neolithic Revolution.' },
+      { name: 'Cities', y: -5000, label: '~7,000 YRS AGO', icon: 'city', wiki: 'Eridu', date: 'c. 5000 BCE',
+        desc: 'Eridu and Uruk in Mesopotamia grow into true cities, with temples, specialists and dense populations.' },
+      { name: 'Writing', y: -3200, label: '~5,200 YRS AGO', icon: 'writing', wiki: 'Cuneiform', date: 'c. 3200 BCE',
+        desc: 'Sumerian cuneiform and Egyptian hieroglyphs: memory moves from heads to clay and stone. History begins.' },
+      { name: 'Science', y: 1543, m: 5, d: 24, label: '1543 CE', icon: 'science', wiki: 'Scientific_Revolution', date: '1543 — Copernicus\'s De revolutionibus and Vesalius\'s Fabrica',
+        desc: 'The Scientific Revolution: knowledge from systematic observation, experiment and mathematics.',
+        related: ['Steam power'] },
+      { name: 'Electricity', y: 1882, m: 9, d: 4, label: '1882 CE', icon: 'bolt', wiki: 'Pearl_Street_Station', date: 'September 4, 1882 — first central power stations (Holborn Viaduct, Pearl Street)',
+        desc: 'Public power stations begin wiring cities, and the electrified world starts.', related: ['Computers'] },
+      { name: 'Information Age', y: 1991, m: 8, d: 6, label: '1991 CE', icon: 'web', wiki: 'World_Wide_Web', date: 'August 6, 1991 — the World Wide Web opens to the public',
+        desc: 'Tim Berners-Lee\'s Web turns the internet into a shared library and marketplace for billions.' },
+      { name: 'Intelligence Age', y: 2022, m: 11, d: 30, label: '2022 CE', icon: 'neural', wiki: 'Deep_learning', date: '2022',
+        desc: 'Large neural networks trained on much of the written record begin conversing, coding and reasoning in plain language for hundreds of millions of people.', now: true }
+    ] }
+  ];
+
+  /* Milestones that did not fit on the 3x3 grid; shown in detail views. */
+  var extra = [
+    { name: 'Steam power', y: 1712, icon: 'gear', wiki: 'Newcomen_atmospheric_engine', date: '1712 — Newcomen\'s atmospheric engine',
+      desc: 'The first practical engine turning heat into work; Watt\'s improvements from 1769 powered the Industrial Revolution.' },
+    { name: 'Computers', y: 1946, m: 2, d: 15, icon: 'chip', wiki: 'ENIAC', date: 'February 15, 1946 — ENIAC unveiled',
+      desc: 'ENIAC, the first programmable, general-purpose electronic digital computer, is shown to the public.' }
+  ];
+
+  var tracks = [
+    { id: 'cosmos', name: 'Cosmos', color: '#f5a623', events: [
+      { name: 'Big Bang', a: 13.8e9, wiki: 'Big_Bang' },
+      { name: 'Recombination / CMB', a: 13.79962e9, wiki: 'Cosmic_microwave_background' },
+      { name: 'First stars', a: 13.6e9, wiki: 'Stellar_population' },
+      { name: 'First galaxies', a: 13.4e9, wiki: 'Galaxy_formation_and_evolution' },
+      { name: 'Reionization ends', a: 12.8e9, wiki: 'Reionization' },
+      { name: 'Milky Way forms', a: 13.0e9, wiki: 'Milky_Way' },
+      { name: 'Dark energy takes over', a: 5e9, wiki: 'Dark_energy' },
+      { name: 'Sun', a: 4.6e9, wiki: 'Sun' },
+      { name: 'Earth', a: 4.54e9, wiki: 'Earth' },
+      { name: 'Moon (giant impact)', a: 4.51e9, wiki: 'Giant-impact_hypothesis' },
+      { name: 'Late Heavy Bombardment', a: 4.1e9, wiki: 'Late_Heavy_Bombardment' },
+      { name: 'Chicxulub impact', a: 6.6e7, wiki: 'Chicxulub_crater' }
+    ] },
+    { id: 'life', name: 'Life', color: '#2fd3a1', events: [
+      { name: 'Origin of life (est.)', a: 4.0e9, wiki: 'Abiogenesis' },
+      { name: 'LUCA', a: 3.8e9, wiki: 'Last_universal_common_ancestor' },
+      { name: 'Stromatolites', a: 3.48e9, wiki: 'Stromatolite' },
+      { name: 'Photosynthesis', a: 3.4e9, wiki: 'Photosynthesis' },
+      { name: 'Great Oxidation', a: 2.4e9, wiki: 'Great_Oxidation_Event' },
+      { name: 'Eukaryotes', a: 1.8e9, wiki: 'Eukaryote' },
+      { name: 'Multicellular life', a: 1.6e9, wiki: 'Multicellular_organism' },
+      { name: 'Ediacaran biota', a: 5.75e8, wiki: 'Ediacaran_biota' },
+      { name: 'Cambrian explosion', a: 5.388e8, wiki: 'Cambrian_explosion' },
+      { name: 'Plants on land', a: 4.7e8, wiki: 'Evolutionary_history_of_plants' },
+      { name: 'End-Ordovician extinction', a: 4.45e8, wiki: 'Late_Ordovician_mass_extinction' },
+      { name: 'Late Devonian extinction', a: 3.72e8, wiki: 'Late_Devonian_extinction' },
+      { name: 'Tetrapods walk', a: 3.75e8, wiki: 'Tetrapod' },
+      { name: 'Great Dying (P–T)', a: 2.519e8, wiki: 'Permian–Triassic_extinction_event' },
+      { name: 'Dinosaurs', a: 2.3e8, wiki: 'Dinosaur' },
+      { name: 'Mammals', a: 2.25e8, wiki: 'Mammal' },
+      { name: 'End-Triassic extinction', a: 2.014e8, wiki: 'Triassic–Jurassic_extinction_event' },
+      { name: 'Flowering plants', a: 1.3e8, wiki: 'Flowering_plant' },
+      { name: 'K–Pg extinction', a: 6.6e7, wiki: 'Cretaceous–Paleogene_extinction_event' },
+      { name: 'Primates', a: 5.5e7, wiki: 'Primate' },
+      { name: 'Hominins', a: 7e6, wiki: 'Sahelanthropus' },
+      { name: 'Homo genus', a: 2.8e6, wiki: 'Homo' },
+      { name: 'Homo sapiens', a: 3e5, wiki: 'Human' }
+    ] },
+    { id: 'civ', name: 'Civilizations', color: '#ff4f9a', events: [
+      { name: 'Sumer', y: -4000, wiki: 'Sumer' },
+      { name: 'Egypt unified', y: -3100, wiki: 'Ancient_Egypt' },
+      { name: 'Indus Valley cities', y: -2600, wiki: 'Indus_Valley_Civilisation' },
+      { name: 'Great Pyramid built', y: -2560, wiki: 'Great_Pyramid_of_Giza' },
+      { name: 'Rome founded', y: -753, wiki: 'Ancient_Rome' },
+      { name: 'Achaemenid Persia', y: -550, wiki: 'Achaemenid_Empire' },
+      { name: 'Classical Greece', y: -508, wiki: 'Classical_Greece' },
+      { name: 'Han China', y: -202, wiki: 'Han_dynasty' },
+      { name: 'Cleopatra born', y: -69, wiki: 'Cleopatra' },
+      { name: 'Fall of Western Rome', y: 476, wiki: 'Fall_of_the_Western_Roman_Empire' },
+      { name: 'Islamic Golden Age', y: 750, wiki: 'Islamic_Golden_Age' },
+      { name: 'Mongol Empire', y: 1206, wiki: 'Mongol_Empire' },
+      { name: 'Renaissance', y: 1400, wiki: 'Renaissance' },
+      { name: 'Industrial Revolution', y: 1760, wiki: 'Industrial_Revolution' },
+      { name: 'Today', y: 'now', wiki: 'Anthropocene' }
+    ] },
+    { id: 'sci', name: 'Science & inventions', color: '#7ab8ff', events: [
+      { name: 'Wheel', y: -3500, wiki: 'Wheel' },
+      { name: 'Writing', y: -3200, wiki: 'History_of_writing' },
+      { name: 'Paper', y: 105, wiki: 'Paper' },
+      { name: 'Printing press', y: 1440, wiki: 'Printing_press' },
+      { name: 'Telescope', y: 1608, wiki: 'Telescope' },
+      { name: 'Newton\'s Principia', y: 1687, wiki: 'Philosophiæ_Naturalis_Principia_Mathematica' },
+      { name: 'Steam engine', y: 1712, wiki: 'Newcomen_atmospheric_engine' },
+      { name: 'Telephone', y: 1876, wiki: 'Telephone' },
+      { name: 'Power stations', y: 1882, wiki: 'Pearl_Street_Station' },
+      { name: 'Powered flight', y: 1903, wiki: 'Wright_Flyer' },
+      { name: 'Relativity', y: 1905, wiki: 'Special_relativity' },
+      { name: 'Penicillin', y: 1928, wiki: 'Penicillin' },
+      { name: 'ENIAC', y: 1946, wiki: 'ENIAC' },
+      { name: 'Transistor', y: 1947, wiki: 'Transistor' },
+      { name: 'DNA double helix', y: 1953, wiki: 'Nucleic_acid_double_helix' },
+      { name: 'Spaceflight (Sputnik)', y: 1957, wiki: 'Sputnik_1' },
+      { name: 'Moon landing', y: 1969, m: 7, d: 20, wiki: 'Apollo_11' },
+      { name: 'Internet (TCP/IP)', y: 1983, wiki: 'Internet' },
+      { name: 'World Wide Web', y: 1991, wiki: 'World_Wide_Web' },
+      { name: 'Human genome', y: 2003, wiki: 'Human_Genome_Project' }
+    ] },
+    { id: 'geo', name: 'Earth geology', color: '#c9a46b', bands: [
+      [0, 'Hadean', 4540, 4031], [0, 'Archean', 4031, 2500], [0, 'Proterozoic', 2500, 538.8], [0, 'Phanerozoic', 538.8, 0],
+      [1, 'Eoarchean', 4031, 3600], [1, 'Paleoarchean', 3600, 3200], [1, 'Mesoarchean', 3200, 2800], [1, 'Neoarchean', 2800, 2500],
+      [1, 'Paleoproterozoic', 2500, 1600], [1, 'Mesoproterozoic', 1600, 1000], [1, 'Neoproterozoic', 1000, 538.8], [1, 'Paleozoic', 538.8, 251.9], [1, 'Mesozoic', 251.9, 66], [1, 'Cenozoic', 66, 0],
+      [2, 'Cambrian', 538.8, 485.4], [2, 'Ordovician', 485.4, 443.8], [2, 'Silurian', 443.8, 419.2], [2, 'Devonian', 419.2, 358.9],
+      [2, 'Carboniferous', 358.9, 298.9], [2, 'Permian', 298.9, 251.9], [2, 'Triassic', 251.9, 201.4], [2, 'Jurassic', 201.4, 145],
+      [2, 'Cretaceous', 145, 66], [2, 'Paleogene', 66, 23.03], [2, 'Neogene', 23.03, 2.58], [2, 'Quaternary', 2.58, 0.0117], [2, 'Holocene', 0.0117, 0]
+    ], events: [
+      { name: 'Oldest zircons', a: 4.4e9, wiki: 'Zircon' },
+      { name: 'Snowball Earth', a: 7.2e8, wiki: 'Snowball_Earth' },
+      { name: 'Pangaea assembles', a: 3.35e8, wiki: 'Pangaea' },
+      { name: 'Pangaea breaks up', a: 2e8, wiki: 'Pangaea' },
+      { name: 'Last ice age peak', a: 2.6e4, wiki: 'Last_Glacial_Maximum' }
+    ] }
+  ];
+  return { icons: icons, panels: panels, extra: extra, tracks: tracks };
+})();

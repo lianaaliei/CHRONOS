@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CHRONOS — The Scientific Time Machine</title>
+    <meta name="description" content="Real-time tracking of existence's exponential self-complexification." />
+    <meta name="theme-color" content="#05070a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070a'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='11' fill='none' stroke='%23f5a623' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Cpath d='M22 14h20M22 50h20M24 14c0 10 16 12 16 18s-16 8-16 18M40 14c0 10-16 12-16 18s16 8 16 18' fill='none' stroke='%232fd3a1' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='44' r='3' fill='%23ff4f9a'/%3E%3C/svg%3E" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <header class="top">
+      <a class="brand" href="#clock" aria-label="CHRONOS home">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <ellipse cx="32" cy="32" rx="28" ry="11" fill="none" stroke="#f5a623" stroke-width="2" transform="rotate(-25 32 32)" />
+          <circle class="logo-moon" cx="57" cy="22" r="2.6" fill="#f5a623" />
+          <path d="M22 12h20M22 52h20" stroke="#2fd3a1" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M24 12c0 11 16 13 16 20s-16 9-16 20M40 12c0 11-16 13-16 20s16 9 16 20" fill="none" stroke="#2fd3a1" stroke-width="2.2" />
+          <path d="M27 20h10l-5 8z" fill="#2fd3a1" opacity=".55" />
+          <path d="M26 50c2-5 10-5 12 0z" fill="#ff4f9a" />
+        </svg>
+        <span class="brand-text">
+          <strong>CHRONOS</strong>
+          <small>Real-time tracking of existence's exponential self-complexification</small>
+        </span>
+      </a>
+      <div class="now" aria-live="off">
+        <span class="now-date" id="nowDate">—</span>
+        <span class="now-time" id="nowTime">--:--:--.---</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" data-view="clock" aria-selected="true">Clock</button>
+      <button role="tab" data-view="timelines">Timelines</button>
+      <button role="tab" data-view="compare">Compare</button>
+      <button role="tab" data-view="calendar">Cosmic Calendar</button>
+      <button role="tab" data-view="today">Today</button>
+      <button role="tab" data-view="about">About</button>
+    </nav>
+
+    <main id="main">
+      <section class="view is-active" id="view-clock" aria-label="Cosmological Clock">
+        <div class="view-head">
+          <h1>Cosmological Clock</h1>
+          <p>How much of each story every milestone has been around for — ticking live. Tap a card for details. Dates are approximate.</p>
+        </div>
+        <div class="panel-dots" id="panelDots" aria-hidden="true"></div>
+        <div class="panels" id="panels"></div>
+      </section>
+
+      <section class="view" id="view-timelines" aria-label="Timelines">
+        <div class="view-head">
+          <h1>Timelines</h1>
+          <p>Scroll or pinch to zoom, drag to pan, tap an event for details.</p>
+        </div>
+        <div class="toolbar">
+          <div class="seg" id="scaleSeg" role="group" aria-label="Scale">
+            <button data-scale="log" class="on">Log</button><button data-scale="linear">Linear</button>
+          </div>
+          <button class="tbtn" id="tlReset">Reset zoom</button>
+        </div>
+        <div id="timelines"></div>
+      </section>
+
+      <section class="view" id="view-compare" aria-label="Compare">
+        <div class="view-head">
+          <h1>Compare</h1>
+          <p>Stack two timelines on one ruler, or drop in any events to measure the gaps between them.</p>
+        </div>
+        <div class="cmp-controls" id="cmpControls"></div>
+        <div class="cmp-stage" id="cmpStage"></div>
+        <p class="insight" id="cmpInsight"></p>
+        <div class="gap-box">
+          <h2>Measure the gap</h2>
+          <div class="gap-pick" id="gapPick"></div>
+          <div class="gap-out" id="gapOut"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-calendar" aria-label="Cosmic Calendar">
+        <div class="view-head">
+          <h1>Cosmic Calendar</h1>
+          <p>The 13.8-billion-year universe squeezed into one year. Each day is about 37.8 million years; each second, about 437 years.</p>
+        </div>
+        <div class="months" id="months"></div>
+        <h2 class="sub-h">December 31, hour by hour</h2>
+        <div class="dec31" id="dec31"></div>
+        <h2 class="sub-h">The last minute</h2>
+        <div class="lastmin" id="lastmin"></div>
+      </section>
+
+      <section class="view" id="view-today" aria-label="Today in history">
+        <div class="view-head">
+          <h1 id="todayTitle">On this day</h1>
+          <p>Live from Wikipedia, placed on the Humanity timeline. Refreshes automatically each day.</p>
+        </div>
+        <div class="today-strip" id="todayStrip"></div>
+        <div class="seg today-seg" id="todaySeg" role="group" aria-label="Category"></div>
+        <div id="todayList" class="today-list"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="view" id="view-about" aria-label="About">
+        <div class="view-head"><h1>About CHRONOS</h1></div>
+        <div class="about">
+          <div class="about-card">
+            <h2>What the clock shows</h2>
+            <p>Each card shows the share of its panel's span that a milestone has existed: the time from the milestone to now, divided by the time from the panel's start (the Big Bang, Earth's formation, the first modern humans) to now. Both grow every instant, so the digits tick.</p>
+            <p>The math uses whole-number arithmetic on microseconds, so the trailing digits are exact for the dates used — though the dates themselves are estimates.</p>
+          </div>
+          <div class="about-card">
+            <h2>Sources</h2>
+            <ul>
+              <li>Cosmic and geological dates: standard scientific estimates (NASA, Planck collaboration, International Commission on Stratigraphy).</li>
+              <li>Historical dates: widely cited consensus figures; prehistoric dates carry wide error bars and are marked "est." or "~".</li>
+              <li>Summaries, images and "On this day": Wikipedia, fetched live.</li>
+            </ul>
+          </div>
+          <div class="about-card">
+            <h2>Privacy</h2>
+            <p>No accounts, no tracking, no cookies. The only network requests go to Wikipedia/Wikimedia for summaries. Works offline once loaded, except live details.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Live details from Wikipedia · fetched <time id="fetchedAt">not yet</time></span>
+      <span class="muted">All dates approximate · CHRONOS</span>
+    </footer>
+
+    <div class="sheet-back" id="sheetBack" hidden></div>
+    <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+      <button class="sheet-close" id="sheetClose" aria-label="Close">×</button>
+      <div class="sheet-body" id="sheetBody"></div>
+    </aside>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
