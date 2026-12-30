@@ -1,4 +1,4 @@
-/* CHRONOS — The Scientific Time Machine */
+/* CHRONOS: The Scientific Time Machine */
 (function () {
   'use strict';
   var D = window.CHRONOS_DATA;

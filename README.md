@@ -1,4 +1,4 @@
-# ⏳ CHRONOS
+# CHRONOS
 
 **The Scientific Time Machine: real-time tracking of existence's exponential self-complexification.**
 
@@ -8,30 +8,30 @@ From the Big Bang to this second, CHRONOS puts the whole history of the universe
 
 ---
 
-## 🧭 Sections
+## Sections
 
-### 🕰 Cosmological Clock
+### Cosmological Clock
 Three live panels, **Universe** (13.8 billion years), **Earth** (4.54 billion years) and **Humanity** (~300,000 years). Each card shows what share of its panel's span a milestone has existed, ticking every instant. Tap a card for details.
 
-### 📈 Timelines
+### Timelines
 Zoomable tracks for **Cosmos**, **Life**, **Civilizations**, **Science & inventions** and **Earth geology**.
 - Scroll or pinch to zoom, drag to pan
 - Logarithmic or linear scale
 - Tap any event for a summary, image and scale comparisons
 
-### ⚖️ Compare
+### Compare
 - Stack two timelines on one ruler to see how they line up
 - **Measure the gap:** drop in any two events and see the time between them
 
-### 📅 Cosmic Calendar
+### Cosmic Calendar
 The 13.8-billion-year universe squeezed into one year. Each day is about 37.8 million years and each second about 437 years, with December 31 shown hour by hour and the last minute in detail.
 
-### 📰 Today
+### Today
 "On this day" events live from Wikipedia, placed on the Humanity timeline and refreshed automatically each day.
 
 ---
 
-## ✨ Features
+## Features
 
 - **Live ticking math.** Whole-number arithmetic on microseconds (BigInt), so the trailing digits are exact for the dates used
 - **Detail sheets** with Wikipedia summaries, images and scale comparisons: the event's date on the Cosmic Calendar, its time if Earth's or humanity's history were one day, and its spot on a 1 km walk from the Big Bang
@@ -42,7 +42,7 @@ The 13.8-billion-year universe squeezed into one year. Each day is about 37.8 mi
 
 ---
 
-## 🧮 How the clock works
+## How the clock works
 
 For each milestone:
 
@@ -54,7 +54,7 @@ The panel start is the Big Bang, the formation of Earth or the first modern huma
 
 ---
 
-## 🚀 Run it locally
+## Run it locally
 
 No build step and no dependencies.
 
@@ -67,7 +67,7 @@ Opening `index.html` directly also works, but offline mode needs the app to be s
 
 ---
 
-## 🌐 Deploy for free
+## Deploy for free
 
 The app is fully static, so any static host works.
 
@@ -80,7 +80,7 @@ The app is fully static, so any static host works.
 
 ---
 
-## 🗂 Project structure
+## Project structure
 
 ```
 index.html      layout and all views
@@ -97,7 +97,7 @@ To add an event, edit `data.js`: use `a` for years before 2000 CE, or `y` for a 
 
 ---
 
-## 📚 Sources
+## Sources
 
 - Cosmic and geological dates: standard scientific estimates (NASA, Planck collaboration, International Commission on Stratigraphy)
 - Historical dates: widely cited consensus figures; prehistoric dates carry wide error bars
