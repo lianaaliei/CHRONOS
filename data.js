@@ -36,7 +36,7 @@ window.CHRONOS_DATA = (function () {
     { id: 'universe', name: 'Universe', cls: 'universe', color: '#f5a623', startA: 13.8e9, span: 'SPAN = 13.80 BYR', of: 'of existence',
       origin: 'the Big Bang', milestones: [
       { name: 'Matter', after: 3.17e-8, label: '13.8 BYR AGO', icon: 'atom', wiki: 'Baryogenesis', date: '~1 second after the Big Bang, ~13.8 billion years ago',
-        desc: 'Within the first second the universe cooled enough for quarks to bind into protons and neutrons — the stuff every later thing is made of. Light nuclei followed within ~3 minutes.' },
+        desc: 'Within the first second the universe cooled enough for quarks to bind into protons and neutrons, the stuff every later thing is made of. Light nuclei followed within ~3 minutes.' },
       { name: 'Hydrogen & helium atoms', after: 380000, label: '13.8 BYR AGO', icon: 'hydrogen', wiki: 'Recombination_(cosmology)', date: '~380,000 years after the Big Bang',
         desc: 'Electrons joined nuclei to form neutral atoms. The universe turned transparent and released the light we still see as the cosmic microwave background.' },
       { name: 'First stars', a: 13.6e9, label: '~13.6 BYR AGO', icon: 'star', wiki: 'Stellar_population', date: '~13.6 billion years ago (~200 million years after the Big Bang)',
@@ -50,20 +50,20 @@ window.CHRONOS_DATA = (function () {
       { name: 'Life', a: 3.8e9, label: '~3.8 BYR AGO', icon: 'cell', wiki: 'Abiogenesis', date: '~3.8 billion years ago (evidence ranges 3.5–4.1 Byr)',
         desc: 'Self-copying chemistry crossed into biology. Isotope traces and fossil microbial mats point to life very early in Earth\'s history.' },
       { name: 'Multicellular life', a: 1.6e9, label: '~1.6 BYR AGO', icon: 'multi', wiki: 'Multicellular_organism', date: '~1.6 billion years ago',
-        desc: 'Cells began living together as single organisms, dividing the work of survival — the first red algae appear around this time.' },
+        desc: 'Cells began living together as single organisms, dividing the work of survival, the first red algae appear around this time.' },
       { name: 'Complex animals', a: 5.4e8, label: '~540 MYR AGO', icon: 'trilobite', wiki: 'Cambrian_explosion', date: '~540 million years ago',
-        desc: 'Animals with eyes, shells, legs and guts appear in a geological instant — the ancestors of nearly every animal group alive today.' }
+        desc: 'Animals with eyes, shells, legs and guts appear in a geological instant, the ancestors of nearly every animal group alive today.' }
     ] },
     { id: 'earth', name: 'Earth', cls: 'earth', color: '#2fd3a1', startA: 4.54e9, span: 'SPAN = 4.54 BYR', of: 'of Earth',
       origin: 'Earth\'s formation', milestones: [
       { name: 'Simple cells', a: 3.8e9, label: '~3.8 BYR AGO', icon: 'cell', wiki: 'Prokaryote', date: '~3.8 billion years ago',
-        desc: 'Prokaryotes — cells without a nucleus — become Earth\'s first and longest-reigning inhabitants.' },
+        desc: 'Prokaryotes · cells without a nucleus, become Earth\'s first and longest-reigning inhabitants.' },
       { name: 'Photosynthesis', a: 3.4e9, label: '~3.4 BYR AGO', icon: 'leaf', wiki: 'Photosynthesis', date: '~3.4 billion years ago',
         desc: 'Microbes learned to run on sunlight. Oxygen-producing cyanobacteria would eventually remake the atmosphere.' },
       { name: 'Great Oxidation', a: 2.4e9, label: '~2.4 BYR AGO', icon: 'o2', wiki: 'Great_Oxidation_Event', date: '~2.4 billion years ago',
         desc: 'Free oxygen accumulated in the air for the first time, poisoning many microbes and setting the stage for energy-hungry life.' },
       { name: 'Complex cells', a: 1.8e9, label: '~1.8 BYR AGO', icon: 'euk', wiki: 'Eukaryote', date: '~1.8 billion years ago',
-        desc: 'Eukaryotes — cells with a nucleus and mitochondria, born of one cell engulfing another — appear.' },
+        desc: 'Eukaryotes · cells with a nucleus and mitochondria, born of one cell engulfing another, appear.' },
       { name: 'Multicellular life', a: 1.6e9, label: '~1.6 BYR AGO', icon: 'multi', wiki: 'Multicellular_organism', date: '~1.6 billion years ago',
         desc: 'Cells cooperating as one organism; the earliest likely examples are red algae.' },
       { name: 'Cambrian explosion', a: 5.38e8, label: '~538 MYR AGO', icon: 'shell', wiki: 'Cambrian_explosion', date: '~538.8 million years ago',
@@ -82,17 +82,17 @@ window.CHRONOS_DATA = (function () {
       { name: 'Art & symbols', a: 7e4, label: '~70,000 YRS AGO', icon: 'hand', wiki: 'Blombos_Cave', date: '~70,000 years ago',
         desc: 'Engraved ochre at Blombos Cave, South Africa, is among the earliest known deliberate abstract designs.' },
       { name: 'Agriculture', a: 1.2e4, label: '~12,000 YRS AGO', icon: 'wheat', wiki: 'Neolithic_Revolution', date: '~10,000 BCE',
-        desc: 'In the Fertile Crescent and soon elsewhere, people began farming and herding — the Neolithic Revolution.' },
+        desc: 'In the Fertile Crescent and soon elsewhere, people began farming and herding, the Neolithic Revolution.' },
       { name: 'Cities', y: -5000, label: '~7,000 YRS AGO', icon: 'city', wiki: 'Eridu', date: 'c. 5000 BCE',
         desc: 'Eridu and Uruk in Mesopotamia grow into true cities, with temples, specialists and dense populations.' },
       { name: 'Writing', y: -3200, label: '~5,200 YRS AGO', icon: 'writing', wiki: 'Cuneiform', date: 'c. 3200 BCE',
         desc: 'Sumerian cuneiform and Egyptian hieroglyphs: memory moves from heads to clay and stone. History begins.' },
-      { name: 'Science', y: 1543, m: 5, d: 24, label: '1543 CE', icon: 'science', wiki: 'Scientific_Revolution', date: '1543 — Copernicus\'s De revolutionibus and Vesalius\'s Fabrica',
+      { name: 'Science', y: 1543, m: 5, d: 24, label: '1543 CE', icon: 'science', wiki: 'Scientific_Revolution', date: '1543, Copernicus\'s De revolutionibus and Vesalius\'s Fabrica',
         desc: 'The Scientific Revolution: knowledge from systematic observation, experiment and mathematics.',
         related: ['Steam power'] },
-      { name: 'Electricity', y: 1882, m: 9, d: 4, label: '1882 CE', icon: 'bolt', wiki: 'Pearl_Street_Station', date: 'September 4, 1882 — first central power stations (Holborn Viaduct, Pearl Street)',
+      { name: 'Electricity', y: 1882, m: 9, d: 4, label: '1882 CE', icon: 'bolt', wiki: 'Pearl_Street_Station', date: 'September 4, 1882 · first central power stations (Holborn Viaduct, Pearl Street)',
         desc: 'Public power stations begin wiring cities, and the electrified world starts.', related: ['Computers'] },
-      { name: 'Information Age', y: 1991, m: 8, d: 6, label: '1991 CE', icon: 'web', wiki: 'World_Wide_Web', date: 'August 6, 1991 — the World Wide Web opens to the public',
+      { name: 'Information Age', y: 1991, m: 8, d: 6, label: '1991 CE', icon: 'web', wiki: 'World_Wide_Web', date: 'August 6, 1991 · the World Wide Web opens to the public',
         desc: 'Tim Berners-Lee\'s Web turns the internet into a shared library and marketplace for billions.' },
       { name: 'Intelligence Age', y: 2022, m: 11, d: 30, label: '2022 CE', icon: 'neural', wiki: 'Deep_learning', date: '2022',
         desc: 'Large neural networks trained on much of the written record begin conversing, coding and reasoning in plain language for hundreds of millions of people.', now: true }
@@ -101,9 +101,9 @@ window.CHRONOS_DATA = (function () {
 
   /* Milestones that did not fit on the 3x3 grid; shown in detail views. */
   var extra = [
-    { name: 'Steam power', y: 1712, icon: 'gear', wiki: 'Newcomen_atmospheric_engine', date: '1712 — Newcomen\'s atmospheric engine',
+    { name: 'Steam power', y: 1712, icon: 'gear', wiki: 'Newcomen_atmospheric_engine', date: '1712, Newcomen\'s atmospheric engine',
       desc: 'The first practical engine turning heat into work; Watt\'s improvements from 1769 powered the Industrial Revolution.' },
-    { name: 'Computers', y: 1946, m: 2, d: 15, icon: 'chip', wiki: 'ENIAC', date: 'February 15, 1946 — ENIAC unveiled',
+    { name: 'Computers', y: 1946, m: 2, d: 15, icon: 'chip', wiki: 'ENIAC', date: 'February 15, 1946 · ENIAC unveiled',
       desc: 'ENIAC, the first programmable, general-purpose electronic digital computer, is shown to the public.' }
   ];
 

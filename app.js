@@ -269,7 +269,7 @@
     var out = [], n = nowUs();
     var c = calendarAt(cosmicFraction(ev.us, n));
     var left = c.secLeft;
-    out.push(['If the universe were one year old', 'this happened on ' + c.label + (left < 3600 ? ' — ' + fmtNum(left, left < 10 ? 2 : 0) + ' seconds before midnight' : '') + '.']);
+    out.push(['If the universe were one year old', 'this happened on ' + c.label + (left < 3600 ? ', ' + fmtNum(left, left < 10 ? 2 : 0) + ' seconds before midnight' : '') + '.']);
     D.panels.slice(1).forEach(function (p) {
       if (ev.us >= p.startUs) out.push(['If ' + (p.id === 'earth' ? "Earth's 4.54 billion years" : "humanity's ~300,000 years") + ' were one day', 'this happened at ' + dayClock(ev.us, p.startUs).label + '.']);
     });
@@ -302,7 +302,7 @@
     if (ev.desc) body.appendChild(el('p', 'desc', ev.desc));
     if (ev.panel && ev.src && ev.src.label !== undefined) {
       var p = ev.panel, q = pctParts(ev.us, p.startUs, nowUs());
-      body.appendChild(el('p', 'muted', 'Has existed for ' + q.int + '.' + q.frac.slice(0, 10) + '% ' + p.of + ' — since ' + p.origin + '.'));
+      body.appendChild(el('p', 'muted', 'Has existed for ' + q.int + '.' + q.frac.slice(0, 10) + '% ' + p.of + ', since ' + p.origin + '.'));
     }
     var sc = el('div', 'scales');
     scaleLines(ev).forEach(function (l) {
@@ -733,7 +733,7 @@
       evs.forEach(function (e, i) {
         var g = groups[e.group];
         if (!g) { g = groups[e.group] = document.createElement('optgroup'); g.label = e.group; s.appendChild(g); }
-        var o = el('option', null, e.name + ' — ' + (e.src && typeof e.src.y === 'number' ? evWhen(e) : '~' + fmtAgo(agoYears(e.us)) + ' ago'));
+        var o = el('option', null, e.name + ', ' + (e.src && typeof e.src.y === 'number' ? evWhen(e) : '~' + fmtAgo(agoYears(e.us)) + ' ago'));
         o.value = String(i);
         if (e.name === d[1]) o.selected = true;
         g.appendChild(o);
@@ -760,7 +760,7 @@
       out.appendChild(bar);
       if (A !== C && B !== C && A !== B) {
         var near = gAB < gAC ? B : C, far = near === B ? C : B, gn = Math.min(gAB, gAC), gf = Math.max(gAB, gAC);
-        out.appendChild(el('div', 'fact', A.name + ' is closer in time to ' + near.name + ' (' + fmtAgo(gn) + ') than to ' + far.name + ' (' + fmtAgo(gf) + ')' + (gn > 0 ? ' — the farther gap is ' + fmtNum(gf / gn, gf / gn < 10 ? 2 : 0) + '× longer.' : '.')));
+        out.appendChild(el('div', 'fact', A.name + ' is closer in time to ' + near.name + ' (' + fmtAgo(gn) + ') than to ' + far.name + ' (' + fmtAgo(gf) + ')' + (gn > 0 ? ', the farther gap is ' + fmtNum(gf / gn, gf / gn < 10 ? 2 : 0) + '× longer.' : '.')));
       }
       var BB = Math.abs(yr(B) - yr(C));
       out.appendChild(el('p', 'muted', 'Gap ' + B.name + ' ↔ ' + C.name + ': ' + fmtAgo(BB) + '. On the Cosmic Calendar, A–B spans ' + fmtNum(gAB / 13.8e9 * 365 * 86400, gAB < 1e5 ? 2 : 0) + ' seconds.'));
@@ -810,7 +810,7 @@
       var hb = el('div', 'hour' + (inH.length ? ' has' : ''));
       hb.appendChild(el('h3', null, pad(h) + ':00'));
       inH.forEach(function (x) { hb.appendChild(calButton(x.e, pad(x.c.h) + ':' + pad(x.c.m))); });
-      if (h === 23) hb.appendChild(el('p', 'muted', '23:59 — see the last minute ↓'));
+      if (h === 23) hb.appendChild(el('p', 'muted', '23:59, see the last minute ↓'));
       hours.appendChild(hb);
     }
     var lm = $('#lastmin');
@@ -852,7 +852,7 @@
       today.key = '';
       var L = $('#todayList');
       L.innerHTML = '';
-      L.appendChild(el('p', 'muted', 'Could not reach Wikipedia right now. Check your connection — CHRONOS will retry automatically.'));
+      L.appendChild(el('p', 'muted', 'Could not reach Wikipedia right now. Check your connection · CHRONOS will retry automatically.'));
       var b = el('button', 'tbtn', 'Retry now'); b.type = 'button';
       b.addEventListener('click', function () { loadToday(true); });
       L.appendChild(b);
